@@ -19,6 +19,10 @@ st.set_page_config(page_title="PaperAssist — 微调模型论文修改平台", 
 st.title("PaperAssist — 微调模型论文修改平台")
 st.markdown("一个用于教学的论文逐项修改交互平台（Streamlit），支持两阶段模型接入、19项错误检测、按项编辑、计时与导出。")
 
+if "session_id" not in st.session_state:
+    st.session_state.session_id = str(uuid.uuid4())
+session_id = st.session_state.session_id
+
 # Sidebar: configuration & presets editing
 with st.sidebar.expander("预设与模型配置（可编辑并保存）", expanded=False):
     st.subheader("模型 & 提示词")
