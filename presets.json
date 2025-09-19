@@ -1,0 +1,38 @@
+{
+  "models": {
+    "model1": {
+      "url": "",
+      "headers": {}
+    },
+    "model2": {
+      "url": "",
+      "headers": {}
+    }
+  },
+  "prompts": {
+    "prompt1": "You are an academic writing assistant that segments an introduction into labeled steps. Output JSON with keys: [{\"step_label\":..., \"text\":...}, ...].",
+    "prompt2": "You are an academic error detector. Given Model1's output (steps) and the original paper, detect which of the 19 errors are present. For each detected error, return: {\"flag\": true/false, \"instances\": [{\"loc\":\"location description\",\"excerpt\":\"...\"}], \"explanation\":\"personalized explanation why this is an error in this student's writing\",\"suggestion\":\"concrete, line-edited suggestion\"}. Output a top-level JSON with keys: {\"error_analysis\": {<error_name>: {...}}, \"summary\": \"...\"}.",
+    "recheck_template": "You are a verifier. Given the edited full paper, answer whether the specific error '{{ERROR}}' was fixed. Output JSON: {\"fixed\": true/false, \"comment\": \"short comment\"}."
+  },
+  "error_list": [
+    "Describing a real-world problem unclearly",
+    "Insufficient literature review",
+    "Incorrect citation format",
+    "Overgeneralization/unsupported claim",
+    "Lack of research gap",
+    "Poor logical flow between sentences",
+    "Ambiguous pronoun/reference",
+    "Incorrect tense usage",
+    "Inappropriate register/colloquial language",
+    "Redundancy and wordiness",
+    "Weak topic sentences",
+    "Unsupported use of statistics or claims",
+    "Improper paragraph structure",
+    "Missing definitions for key terms",
+    "Inconsistent terminology",
+    "Faulty or missing transitions",
+    "Incorrect use of academic hedging",
+    "Formatting issues (figures/tables)",
+    "Other mechanical errors (spelling, punctuation)"
+  ]
+}
